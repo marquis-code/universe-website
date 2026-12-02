@@ -20,13 +20,18 @@ export const authApi = {
   },
 
   /** Login – validates credentials, triggers OTP */
-  login(data: { email: string; password: string; source?: string }) {
+  login(data: { email: string; password: string; source?: string; deviceToken?: string }) {
     return GATEWAY_ENDPOINT.post('/auth/login', data);
   },
 
   /** Verify Login OTP – returns { access_token, user } */
-  verifyLoginOtp(data: { email: string; otp: string }) {
+  verifyLoginOtp(data: { email: string; otp: string; rememberDevice?: boolean }) {
     return GATEWAY_ENDPOINT.post('/auth/login/verify-otp', data);
+  },
+
+  /** Revoke a remembered device token */
+  revokeDevice(data: { deviceToken: string }) {
+    return GATEWAY_ENDPOINT.post('/auth/login/revoke-device', data);
   },
 
   /** Resend Login OTP */

@@ -115,8 +115,8 @@
                     id="university"
                     v-model="form.universityId"
                     :required="step === 3"
-                    placeholder="Select your university"
-                    search-placeholder="Search universities..."
+                    placeholder="Search and select your university"
+                    search-placeholder="Type to search 300+ universities..."
                     :options="universityOptions"
                   />
                   <p class="text-[11px] text-navy-400 mt-1">
@@ -383,11 +383,20 @@ const programmeUniversityId = (programme: any) => {
 
 const programmeOptions = computed(() => {
   if (!form.value.universityId) return [];
+  const seen = new Set<string>();
   return sortByName(
-    programmes.value.filter(
-      p => String(programmeUniversityId(p)) === String(form.value.universityId),
-    ),
-  ).map(p => ({ label: String(p.name || '').trim(), value: p._id }));
+    programmes.value.filter((p) => {
+      const appliesToAll = p?.appliesToAllUniversities === true;
+      return appliesToAll || String(programmeUniversityId(p)) === String(form.value.universityId);
+    }),
+  )
+    .filter((p) => {
+      const key = String(p.name || '').trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((p) => ({ label: String(p.name || '').trim(), value: p._id }));
 });
 
 watch(

@@ -58,6 +58,14 @@
                 </div>
               </div>
 
+              <label class="flex items-start gap-2.5 rounded-xl border border-navy-100 bg-[#FBFCFE] p-3 cursor-pointer">
+                <input v-model="rememberDevice" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-navy-200 text-brand focus:ring-brand" />
+                <span class="text-xs leading-relaxed text-navy-500">
+                  <span class="block font-bold text-navy-800">Remember this device</span>
+                  Skip the email code for 30 days on this device. Only use this on a personal device.
+                </span>
+              </label>
+
               <div v-if="error" class="rounded-xl bg-red-50 border border-red-100 p-3.5 text-sm text-red-700 flex items-start gap-2.5">
                 <ShieldAlert class="w-4 h-4 flex-shrink-0 mt-0.5 text-red-500" />
                 <span>{{ error }}</span>
@@ -127,6 +135,14 @@
                 <span>{{ otpError }}</span>
               </div>
 
+              <label class="flex items-start gap-2.5 rounded-xl border border-navy-100 bg-[#FBFCFE] p-3 cursor-pointer">
+                <input v-model="rememberDevice" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-navy-200 text-brand focus:ring-brand" />
+                <span class="text-xs leading-relaxed text-navy-500">
+                  <span class="block font-bold text-navy-800">Remember this device for 30 days</span>
+                  You won’t need an email code on this device. Only use this on a personal device.
+                </span>
+              </label>
+
               <UiButton type="submit" :loading="verifying" :disabled="isOtpExpired || getOtpString().length !== 6" class="w-full !py-3.5">Verify &amp; continue</UiButton>
 
               <div class="text-center">
@@ -187,6 +203,7 @@ const {
   otpTimeRemaining,
   isOtpExpired,
   showApprovalModal,
+  rememberDevice,
   login,
   verifyOtp,
   resendOtp,
