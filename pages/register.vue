@@ -115,9 +115,10 @@
                     id="university"
                     v-model="form.universityId"
                     :required="step === 3"
-                    placeholder="Search and select your university"
-                    search-placeholder="Type to search 300+ universities..."
+                    placeholder="Select your university"
+                    search-placeholder="Search universities by name..."
                     :options="universityOptions"
+                    visible-search
                   />
                   <p class="text-[11px] text-navy-400 mt-1">
                     Can't find your school?
